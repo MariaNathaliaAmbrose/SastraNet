@@ -1,10 +1,24 @@
+# Dependencies
+node_modules/
+
+# Environment & sensitive files
+.env
+.env.*
+*.pem
+*.key
+
 # Operating system files
 .DS_Store
 Thumbs.db
+desktop.ini
+.Spotlight-V100
+.Trashes
 
-# Editor folders
+# Editor & IDE folders
 .vscode/
 .idea/
+*.swp
+*.swo
 
 # Logs
 *.log

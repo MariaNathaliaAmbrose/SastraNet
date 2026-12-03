@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="SASTRANET Clubs - Explore student clubs, upcoming events carousels, and live social updates by club leads.">
+  <title>Campus Clubs &amp; Social Feed | SASTRANET</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <script>
+    (function () { try { var t = localStorage.getItem("sastranet_theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) { document.documentElement.setAttribute("data-theme", "dark"); } else { document.documentElement.setAttribute("data-theme", "light"); } } catch (e) { } })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ===== Navigation bar ===== -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <div class="nav-actions">
+        <button class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Open portal sidebar">
+          <span>☰</span>
+          <span class="sidebar-label-text">Portal Menu</span>
+        </button>
+        <a href="index.html" class="brand">
+          <img src="assets/logo.svg" alt="" width="32" height="32">
+          <span>SASTRANET</span>
+        </a>
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="profile.html">Student Profile</a></li>
+        <li><a href="clubs.html" class="active">Clubs</a></li>
+        <li><a href="index.html#events">Events</a></li>
+        <li><a href="index.html#announcements">Announcements</a></li>
+        <li><a href="add-announcement.html">Add Announcement</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-right-controls">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" data-theme-toggle aria-pressed="false"
+          aria-label="Switch to Dark Mode">
+          <span class="theme-toggle-icon">🌙</span>
+          <span class="theme-toggle-label">Dark</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks"
+          aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== Sidebar Drawer & Backdrop ===== -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar-drawer" id="sidebarDrawer" aria-label="Student Portal Sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-title">
+        <img src="assets/logo.svg" alt="" width="24" height="24">
+        <span>Student OS</span>
+      </div>
+      <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close sidebar">&times;</button>
+    </div>
+
+    <div class="sidebar-profile-snippet">
+      <div class="snippet-avatar" id="sidebarAvatar">AR</div>
+      <div class="snippet-info">
+        <p class="snippet-name" id="sidebarName">Aditya V. Raman</p>
+        <p class="snippet-reg" id="sidebarReg">Reg: 125003184</p>
+        <span class="snippet-badge">CGPA: 8.92</span>
+      </div>
+    </div>
+
+    <ul class="sidebar-menu">
+      <li><a href="index.html#home"><span class="menu-icon">🏠</span> Home</a></li>
+      <li><a href="profile.html"><span class="menu-icon">👤</span> Student Profile</a></li>
+      <li><a href="profile.html#timetable"><span class="menu-icon">📅</span> Academic Timetable</a></li>
+      <li><a href="profile.html#attendance"><span class="menu-icon">📊</span> Attendance Tracker</a></li>
+      <li><a href="profile.html#fees"><span class="menu-icon">💳</span> Fees &amp; Dues</a></li>
+      <li><a href="clubs.html" class="active"><span class="menu-icon">🎭</span> Clubs &amp; Posts</a></li>
+      <li><a href="index.html#events"><span class="menu-icon">🎟️</span> Upcoming Events</a></li>
+      <li><a href="index.html#announcements"><span class="menu-icon">📢</span> Announcements</a></li>
+      <li><a href="add-announcement.html"><span class="menu-icon">➕</span> Add Announcement</a></li>
+      <li><a href="index.html#contact"><span class="menu-icon">📞</span> Contact Helpdesk</a></li>
+    </ul>
+
+    <div class="sidebar-widget">
+      <p class="widget-title">Featured Club Event</p>
+      <p class="widget-text">Hack-A-League 2026 starts in 9 days. Register your team today!</p>
+      <a href="#carousel" class="widget-link">View Event Details &rarr;</a>
+    </div>
+  </aside>
+
+  <!-- ===== Page Header ===== -->
+  <section class="hero hero-compact">
+    <div class="container">
+      <div class="hero-os-shell">
+        <div class="os-window-bar">
+          <div class="os-dots" aria-hidden="true">
+            <span class="os-dot red"></span>
+            <span class="os-dot yellow"></span>
+            <span class="os-dot green"></span>
+          </div>
+          <span class="os-path">~/sastranet/clubs/feed.app</span>
+          <span class="os-status-pill">6 ACTIVE CLUBS</span>
+        </div>
+        <div class="hero-single hero-inner">
+          <p class="hero-tag">Campus Life &amp; Communities</p>
+          <h1>Student Clubs &amp; <span class="hero-highlight">Live Social Feed</span></h1>
+          <p class="hero-text">
+            Follow student clubs, explore upcoming flagship events in the interactive carousel, and check out posts,
+            updates, and workshop achievements shared by club leads and members.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container section">
+
+    <!-- ===== Section 1: Upcoming Events Carousel ===== -->
+    <section class="carousel-section" id="carousel">
+      <div class="carousel-heading">
+        <span class="carousel-kicker">Featured Spotlight</span>
+        <h2>Upcoming Club Events Carousel</h2>
+        <p>Explore flagship campus tournaments, hackathons and tech sprints.</p>
+      </div>
+
+      <div class="carousel-container">
+        <button class="carousel-nav-btn prev" id="carouselPrevBtn" aria-label="Previous event slide">&larr;</button>
+        <button class="carousel-nav-btn next" id="carouselNextBtn" aria-label="Next event slide">&rarr;</button>
+
+        <div class="carousel-slides-wrapper" id="carouselTrack">
+          <!-- Slide 1 -->
+          <div class="carousel-slide">
+            <div class="carousel-card">
+              <div class="carousel-info">
+                <span class="carousel-badge hackathon">Flagship Hackathon</span>
+                <h3>SASTRANET Hack-A-League 2026</h3>
+                <div class="carousel-meta">
+                  <span>📅 In 9 Days (24 Hours)</span>
+                  <span>📍 Main Tech Auditorium</span>
+                  <span>💰 Prize Pool: ₹1,50,000</span>
+                </div>
+                <p class="carousel-desc">
+                  Form a team of up to 4 members. Tackle real campus problem statements in Web3, AI, and Sustainability
+                  with mentors and pizza!
+                </p>
+                <button class="btn btn-primary register-slide-btn" data-event="Hack-A-League 2026">Register Now
+                  &rarr;</button>
+              </div>
+              <div class="carousel-visual" style="background: linear-gradient(135deg, #2563EB, #06B6D4);">
+                <span class="carousel-visual-icon">💻</span>
+                <span class="carousel-visual-badge">CODING CLUB</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="carousel-slide">
+            <div class="carousel-card">
+              <div class="carousel-info">
+                <span class="carousel-badge robotics">Robotics Arena</span>
+                <h3>RoboWar Arena &amp; Autonomous Drone Challenge</h3>
+                <div class="carousel-meta">
+                  <span>📅 In 16 Days</span>
+                  <span>📍 Open Air Arena</span>
+                  <span>🏆 Winner Shield + ₹80,000</span>
+                </div>
+                <p class="carousel-desc">
+                  Battle of autonomous bots, line followers, and drone obstacle courses organized by the Mechatronics
+                  Guild.
+                </p>
+                <button class="btn btn-primary register-slide-btn" data-event="RoboWar Arena 2026">Register Now
+                  &rarr;</button>
+              </div>
+              <div class="carousel-visual" style="background: linear-gradient(135deg, #7C3AED, #EC4899);">
+                <span class="carousel-visual-icon">🤖</span>
+                <span class="carousel-visual-badge">ROBOTICS GUILD</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="carousel-slide">
+            <div class="carousel-card">
+              <div class="carousel-info">
+                <span class="carousel-badge design">Design Sprint</span>
+                <h3>DesignVerse: Figma to Framer UI/UX Sprint</h3>
+                <div class="carousel-meta">
+                  <span>📅 In 21 Days</span>
+                  <span>📍 Innovation Centre 3</span>
+                  <span>🎨 Adobe &amp; Figma Licenses</span>
+                </div>
+                <p class="carousel-desc">
+                  Learn modern product design frameworks, build a complete mobile app prototype, and pitch to industry
+                  UI designers.
+                </p>
+                <button class="btn btn-primary register-slide-btn" data-event="DesignVerse UI/UX Sprint">Register Now
+                  &rarr;</button>
+              </div>
+              <div class="carousel-visual" style="background: linear-gradient(135deg, #10B981, #047857);">
+                <span class="carousel-visual-icon">🎨</span>
+                <span class="carousel-visual-badge">DESIGN CLUB</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 4 -->
+          <div class="carousel-slide">
+            <div class="carousel-card">
+              <div class="carousel-info">
+                <span class="carousel-badge ai">AI Workshop</span>
+                <h3>Generative AI &amp; LLM Fine-Tuning Bootcamp</h3>
+                <div class="carousel-meta">
+                  <span>📅 In 28 Days</span>
+                  <span>📍 Seminar Hall 2</span>
+                  <span>⚡ GPU Cloud Credits Included</span>
+                </div>
+                <p class="carousel-desc">
+                  Hands-on deep dive into building RAG pipelines, fine-tuning local open-source LLMs, and deploying AI
+                  agent swarms.
+                </p>
+                <button class="btn btn-primary register-slide-btn" data-event="GenAI &amp; LLM Bootcamp">Register Now
+                  &rarr;</button>
+              </div>
+              <div class="carousel-visual" style="background: linear-gradient(135deg, #F59E0B, #EF4444);">
+                <span class="carousel-visual-icon">🧠</span>
+                <span class="carousel-visual-badge">AI/ML GUILD</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel Indicators -->
+        <div class="carousel-dots" id="carouselDots">
+          <span class="dot active" data-index="0"></span>
+          <span class="dot" data-index="1"></span>
+          <span class="dot" data-index="2"></span>
+          <span class="dot" data-index="3"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Section 2: Campus Clubs Directory ===== -->
+    <section class="section" id="clubs-directory" style="padding-top:0;">
+      <div class="section-heading-row">
+        <div>
+          <span class="section-kicker">Directory</span>
+          <h2 class="section-title">Campus Clubs Directory</h2>
+          <p class="section-subtitle" style="margin-bottom:0;">Find communities that match your passions. Join to
+            receive notifications.</p>
+        </div>
+        <div class="day-filter-buttons" id="clubFilterGroup">
+          <button class="day-btn active" data-category="All">All Clubs</button>
+          <button class="day-btn" data-category="Tech">Coding &amp; Tech</button>
+          <button class="day-btn" data-category="Robotics">Robotics</button>
+          <button class="day-btn" data-category="Design">Design</button>
+          <button class="day-btn" data-category="AI">AI/ML</button>
+        </div>
+      </div>
+
+      <div class="clubs-grid" id="clubsGrid">
+        <!-- Rendered via clubs.js -->
+      </div>
+    </section>
+
+    <!-- ===== Section 3: Club Social Feed (LinkedIn / Instagram Style) ===== -->
+    <section class="section section-alt social-feed-section" id="social-feed">
+      <div class="carousel-heading" style="margin-bottom:24px;">
+        <span class="carousel-kicker">Community Feed</span>
+        <h2>Live Club Updates &amp; Posts</h2>
+        <p>Interactive updates, workshop recaps, and announcements by club leads and members.</p>
+      </div>
+
+      <div class="social-feed-container">
+        <!-- Create Post Composer Box -->
+        <div class="post-composer-card">
+          <div class="composer-header">
+            <div class="composer-avatar" id="composerAvatar">AR</div>
+            <div style="flex:1;">
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <select class="composer-select" id="composerClubSelect" aria-label="Select Club">
+                  <option value="SASTRANET Coding Club">💻 SASTRANET Coding Club</option>
+                  <option value="Mechatronics &amp; Robotics Guild">🤖 Mechatronics &amp; Robotics Guild</option>
+                  <option value="AI/ML Research Hub">🧠 AI/ML Research Hub</option>
+                  <option value="DesignCraft UI/UX Hub">🎨 DesignCraft UI/UX Hub</option>
+                  <option value="CyberShield Security">🛡️ CyberShield Security</option>
+                </select>
+                <select class="composer-select" id="composerRoleSelect" aria-label="Author Role">
+                  <option value="Club Lead">Club Lead</option>
+                  <option value="Event Coordinator">Event Coordinator</option>
+                  <option value="Core Member">Core Member</option>
+                  <option value="Member">Student Member</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <textarea class="composer-textarea" id="composerTextarea"
+            placeholder="Write a club update, workshop announcement, or hackathon recap..."></textarea>
+
+          <div class="composer-footer">
+            <div class="composer-tools">
+              <span class="tool-chip selected" data-tag="#Hackathon">#Hackathon</span>
+              <span class="tool-chip" data-tag="#Workshop">#Workshop</span>
+              <span class="tool-chip" data-tag="#Recruitment">#Recruitment</span>
+              <span class="tool-chip" data-tag="#Showcase">#Showcase</span>
+            </div>
+            <button class="btn btn-primary" id="publishPostBtn">
+              🚀 Publish Post
+            </button>
+          </div>
+        </div>
+
+        <!-- Social Posts Stream -->
+        <div class="social-feed-list" id="socialFeedList">
+          <!-- Rendered via clubs.js -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Event Registration Confirmation Modal ===== -->
+  <div class="modal-overlay" id="eventRegModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalEventTitle">Event Registration</h3>
+        <button class="modal-close-btn" id="closeEventModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top:0;">You are registering for:</p>
+        <h4 id="eventModalName" class="modal-highlight-name">SASTRANET Hack-A-League 2026</h4>
+        <p class="modal-muted-note">Participant: <strong>Aditya V. Raman</strong> (Reg: 125003184)</p>
+        <div class="modal-confirm-box">
+          ✅ Team entry confirmed.<br>
+          ✅ Digital access passes will be sent to your student email.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelEventModalBtn">Close</button>
+        <button class="btn btn-primary" id="confirmEventRegBtn">Confirm Registration</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="clubsToast">
+    <span id="toastIcon">ℹ️</span>
+    <span id="toastMessage">Action completed successfully.</span>
+  </div>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand brand-footer">
+          <img src="assets/logo.svg" alt="" width="28" height="28">
+          <span>SASTRANET</span>
+        </a>
+        <p class="footer-text">A student-run tech community &amp; campus clubs portal. Learn, build and share together.
+        </p>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="profile.html">Student Profile</a></li>
+          <li><a href="clubs.html">Clubs</a></li>
+          <li><a href="index.html#events">Events</a></li>
+          <li><a href="index.html#announcements">Announcements</a></li>
+          <li><a href="add-announcement.html">Add Announcement</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Contact</h3>
+        <ul class="footer-links">
+          <li><a href="mailto:hello@sastranet.example">hello@sastranet.example</a></li>
+          <li>Club desk, Student Activity Centre</li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">&copy; <span id="currentYear">2026</span> SASTRANET Dev Team. Made by students.</p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/clubs.js"></script>
+</body>
+
+</html>

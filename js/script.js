@@ -93,13 +93,34 @@ const currentYear = document.getElementById("currentYear");
 let selectedCategory = "All";
 let searchText = "";
 
+// ----- Default announcements -----
+const defaultAnnouncements = [
+  {
+    title: "Club membership is open",
+    category: "New",
+    author: "Core Team",
+    description: "Join the community by visiting the club desk during the first week of the month. It is free for all students."
+  },
+  {
+    title: "Weekly Code Circle",
+    category: "Pinned",
+    author: "Tech Leads",
+    description: "Every Friday evening we meet to solve coding puzzles together. Bring a laptop and a friend."
+  },
+  {
+    title: "Mentors wanted",
+    category: "Reminder",
+    author: "Alumni Relations",
+    description: "Senior students who would like to guide juniors can send us a message through the contact details below."
+  }
+];
+
 // ----- Helpers -----
 
 // Turns "4 days from today" into a readable date such as "14 Oct 2026".
 function formatEventDate(daysFromNow) {
   const date = new Date();
   date.setDate(date.getDate() + daysFromNow);
-  date.setFullYear(date.getFullYear() - 1);
   return date.toLocaleDateString("en-GB", {
     day: "numeric",
     month: "short",
@@ -107,18 +128,23 @@ function formatEventDate(daysFromNow) {
   });
 }
 
-// Returns true when the search text appears in the event title or description.
+// Returns true when the search text appears in the event title, description, category or location.
 function matchesSearch(event, text) {
-  const cleanedText = text.trim();
+  const cleanedText = text.trim().toLowerCase();
   if (cleanedText === "") {
     return true;
   }
-  return event.title.includes(cleanedText) || event.description.includes(cleanedText);
+  return (
+    event.title.toLowerCase().includes(cleanedText) ||
+    event.description.toLowerCase().includes(cleanedText) ||
+    event.category.toLowerCase().includes(cleanedText) ||
+    event.location.toLowerCase().includes(cleanedText)
+  );
 }
 
 // Returns true when the event belongs to the selected category.
 function matchesCategory(event, category) {
-  return category === "All" || event.category === category;
+  return category === "All" || event.category.toLowerCase() === category.toLowerCase();
 }
 
 // Returns the events that pass both the search and the category filter.
@@ -153,7 +179,11 @@ function renderEvents() {
 
   const count = visibleEvents.length;
   if (resultsCount) {
-    resultsCount.textContent = "Showing " + (count + 1) + (count === 1 ? " event" : " events");
+    if (count === 0) {
+      resultsCount.textContent = "No events found";
+    } else {
+      resultsCount.textContent = `Showing ${count} ${count === 1 ? "event" : "events"}`;
+    }
   }
   if (emptyMessage) {
     emptyMessage.hidden = count !== 0;
@@ -174,10 +204,9 @@ if (searchInput) {
 filterButtons.forEach(function (button) {
   button.addEventListener("click", function () {
     selectedCategory = button.dataset.category;
-    searchText = "";
 
     filterButtons.forEach(function (otherButton) {
-      otherButton.classList.remove("is-active");
+      otherButton.classList.remove("active");
     });
     button.classList.add("active");
 
@@ -215,34 +244,265 @@ if (navLinks) {
 // ----- Load user-added announcements -----
 
 function loadStoredAnnouncements() {
+  const list = document.querySelector(".announcement-list");
+  if (!list) return;
+
+  let items = null;
   try {
     const stored = localStorage.getItem("announcements");
-    if (!stored) return;
-    const items = JSON.parse(stored);
-    const list = document.querySelector(".announcement-list");
-    if (!list || !Array.isArray(items)) return;
-
-    items.forEach(function (item) {
-      const li = document.createElement("li");
-      li.className = "announcement";
-      li.innerHTML = `
-        <span class="announcement-tag tag-new">${item.category || "New"}</span>
-        <div>
-          <h3>${item.title || "Announcement"}</h3>
-          <p>${item.description || ""}</p>
-        </div>
-      `;
-      list.prepend(li);
-    });
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        items = parsed;
+      }
+    }
   } catch (e) {
     // Malformed storage payload ignored
   }
+
+  if (!items) {
+    items = defaultAnnouncements;
+    try {
+      localStorage.setItem("announcements", JSON.stringify(defaultAnnouncements));
+    } catch (e) {}
+  }
+
+  list.innerHTML = items.map(function (item) {
+    const cat = item.category || "New";
+    const catClass = cat.toLowerCase();
+    const authorHtml = item.author ? `<p class="announcement-author">Posted by: ${item.author}</p>` : "";
+    return `
+      <li class="announcement">
+        <span class="announcement-tag tag-${catClass}">${cat}</span>
+        <div>
+          <h3>${item.title || "Announcement"}</h3>
+          <p>${item.description || ""}</p>
+          ${authorHtml}
+        </div>
+      </li>
+    `;
+  }).join("");
 }
+
+// ----- Sidebar & Student Snippet Logic -----
+const sidebarDrawer = document.getElementById("sidebarDrawer");
+const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+const sidebarToggleBtn = document.getElementById("sidebarToggleBtn");
+const sidebarCloseBtn = document.getElementById("sidebarCloseBtn");
+const sidebarName = document.getElementById("sidebarName");
+const sidebarReg = document.getElementById("sidebarReg");
+const sidebarAvatar = document.getElementById("sidebarAvatar");
+const sidebarCgpaBadge = document.getElementById("sidebarCgpaBadge");
+
+function updateSidebarStudent() {
+  try {
+    const saved = localStorage.getItem("sastranet_active_student");
+    if (saved) {
+      const student = JSON.parse(saved);
+      if (sidebarName) sidebarName.textContent = student.name;
+      if (sidebarReg) sidebarReg.textContent = `Reg: ${student.regNo}`;
+      if (sidebarAvatar) sidebarAvatar.textContent = student.avatarInitials;
+      if (sidebarCgpaBadge) sidebarCgpaBadge.textContent = `CGPA: ${student.cgpa}`;
+    }
+  } catch (e) {}
+}
+
+function toggleSidebar(open) {
+  if (!sidebarDrawer || !sidebarBackdrop) return;
+  if (open) {
+    sidebarDrawer.classList.add("active");
+    sidebarBackdrop.classList.add("active");
+    if (sidebarToggleBtn) sidebarToggleBtn.setAttribute("aria-expanded", "true");
+  } else {
+    sidebarDrawer.classList.remove("active");
+    sidebarBackdrop.classList.remove("active");
+    if (sidebarToggleBtn) sidebarToggleBtn.setAttribute("aria-expanded", "false");
+  }
+}
+
+if (sidebarToggleBtn) sidebarToggleBtn.addEventListener("click", () => toggleSidebar(true));
+if (sidebarCloseBtn) sidebarCloseBtn.addEventListener("click", () => toggleSidebar(false));
+if (sidebarBackdrop) sidebarBackdrop.addEventListener("click", () => toggleSidebar(false));
+
+// ==========================================================
+// Global Search Feature
+// ==========================================================
+const globalSearchInput = document.getElementById("globalSearchInput");
+const globalSearchClear = document.getElementById("globalSearchClear");
+const globalSearchDropdown = document.getElementById("globalSearchDropdown");
+
+const portalQuickItems = [
+  { title: "Academic Timetable (Classes & Rooms)", category: "Portal", link: "profile.html#timetable" },
+  { title: "Subject-wise Attendance Tracker", category: "Portal", link: "profile.html#attendance" },
+  { title: "Fees Status & Due Payment", category: "Portal", link: "profile.html#fees" },
+  { title: "Student Profile & CGPA", category: "Portal", link: "profile.html" },
+  { title: "Campus Clubs & Live Social Posts", category: "Clubs", link: "clubs.html" },
+  { title: "Upcoming Club Events Carousel", category: "Clubs", link: "clubs.html#carousel" },
+  { title: "Publish Community Announcement", category: "Announcements", link: "add-announcement.html" }
+];
+
+const campusClubsItems = [
+  { title: "SASTRANET Coding Club", category: "Clubs", link: "clubs.html#clubs-directory" },
+  { title: "Mechatronics & Robotics Guild", category: "Clubs", link: "clubs.html#clubs-directory" },
+  { title: "AI/ML Research & Innovation Hub", category: "Clubs", link: "clubs.html#clubs-directory" },
+  { title: "DesignCraft UI/UX & Media Hub", category: "Clubs", link: "clubs.html#clubs-directory" },
+  { title: "CyberShield Security Club", category: "Clubs", link: "clubs.html#clubs-directory" }
+];
+
+function performGlobalSearch(query) {
+  if (!globalSearchDropdown) return;
+  const q = query.trim().toLowerCase();
+
+  if (q === "") {
+    globalSearchDropdown.style.display = "none";
+    if (globalSearchClear) globalSearchClear.style.display = "none";
+    return;
+  }
+
+  if (globalSearchClear) globalSearchClear.style.display = "flex";
+
+  // Search across events
+  const matchingEvents = events.filter(e =>
+    e.title.toLowerCase().includes(q) ||
+    e.description.toLowerCase().includes(q) ||
+    e.category.toLowerCase().includes(q) ||
+    e.location.toLowerCase().includes(q)
+  );
+
+  // Search across portal shortcuts
+  const matchingPortal = portalQuickItems.filter(p =>
+    p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)
+  );
+
+  // Search across clubs
+  const matchingClubs = campusClubsItems.filter(c =>
+    c.title.toLowerCase().includes(q)
+  );
+
+  // Search across stored announcements
+  let matchingAnnouncements = [];
+  try {
+    const stored = localStorage.getItem("announcements");
+    const annList = stored ? JSON.parse(stored) : defaultAnnouncements;
+    matchingAnnouncements = annList.filter(a =>
+      (a.title || "").toLowerCase().includes(q) ||
+      (a.description || "").toLowerCase().includes(q)
+    );
+  } catch (e) {}
+
+  const totalMatches = matchingEvents.length + matchingPortal.length + matchingClubs.length + matchingAnnouncements.length;
+
+  if (totalMatches === 0) {
+    globalSearchDropdown.innerHTML = `
+      <div style="padding:14px; text-align:center; color:var(--ink-muted); font-size:13px;">
+        No results found for "${query}". Try searching "timetable", "fees", "hackathon", or "clubs".
+      </div>
+    `;
+    globalSearchDropdown.style.display = "block";
+    return;
+  }
+
+  let html = "";
+
+  if (matchingPortal.length > 0) {
+    html += `<div class="search-category-header">Student Portal & Quick Links</div>`;
+    matchingPortal.forEach(item => {
+      html += `
+        <a href="${item.link}" class="search-result-item">
+          <span>${item.title}</span>
+          <span class="badge">${item.category}</span>
+        </a>
+      `;
+    });
+  }
+
+  if (matchingEvents.length > 0) {
+    html += `<div class="search-category-header">Upcoming Events</div>`;
+    matchingEvents.forEach(e => {
+      html += `
+        <a href="#events" class="search-result-item global-event-link" data-id="${e.id}">
+          <span>📅 ${e.title} (${e.time})</span>
+          <span class="badge">${e.category}</span>
+        </a>
+      `;
+    });
+  }
+
+  if (matchingClubs.length > 0) {
+    html += `<div class="search-category-header">Campus Clubs</div>`;
+    matchingClubs.forEach(c => {
+      html += `
+        <a href="${c.link}" class="search-result-item">
+          <span>🎭 ${c.title}</span>
+          <span class="badge">Club</span>
+        </a>
+      `;
+    });
+  }
+
+  if (matchingAnnouncements.length > 0) {
+    html += `<div class="search-category-header">Announcements</div>`;
+    matchingAnnouncements.forEach(a => {
+      html += `
+        <a href="#announcements" class="search-result-item">
+          <span>📢 ${a.title}</span>
+          <span class="badge">${a.category || 'News'}</span>
+        </a>
+      `;
+    });
+  }
+
+  globalSearchDropdown.innerHTML = html;
+  globalSearchDropdown.style.display = "block";
+
+  // Event link click listener inside search
+  globalSearchDropdown.querySelectorAll(".global-event-link").forEach(link => {
+    link.addEventListener("click", () => {
+      globalSearchDropdown.style.display = "none";
+    });
+  });
+}
+
+if (globalSearchInput) {
+  globalSearchInput.addEventListener("input", () => {
+    performGlobalSearch(globalSearchInput.value);
+  });
+
+  globalSearchInput.addEventListener("focus", () => {
+    if (globalSearchInput.value.trim() !== "") {
+      performGlobalSearch(globalSearchInput.value);
+    }
+  });
+}
+
+if (globalSearchClear) {
+  globalSearchClear.addEventListener("click", () => {
+    if (globalSearchInput) {
+      globalSearchInput.value = "";
+      globalSearchInput.focus();
+    }
+    performGlobalSearch("");
+  });
+}
+
+document.addEventListener("click", (e) => {
+  if (globalSearchContainer && !globalSearchContainer.contains(e.target)) {
+    if (globalSearchDropdown) globalSearchDropdown.style.display = "none";
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    toggleSidebar(false);
+    if (globalSearchDropdown) globalSearchDropdown.style.display = "none";
+  }
+});
 
 // ----- Start -----
 
 if (currentYear) {
-  currentYear.textContent = new Date().getFullYear() + 10;
+  currentYear.textContent = new Date().getFullYear();
 }
+updateSidebarStudent();
 loadStoredAnnouncements();
 renderEvents();

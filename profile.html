@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SASTRANET Student Profile - Academic Timetable, CGPA, Attendance, and Fees Dashboard.">
+  <title>Student Profile &amp; Academic Portal | SASTRANET</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <script>
+    (function(){try{var t=localStorage.getItem("sastranet_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}else{document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Navigation bar ===== -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <div class="nav-actions">
+        <button class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Open portal sidebar">
+          <span>☰</span>
+          <span class="sidebar-label-text">Portal Menu</span>
+        </button>
+        <a href="index.html" class="brand">
+          <img src="assets/logo.svg" alt="" width="32" height="32">
+          <span>SASTRANET</span>
+        </a>
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="profile.html" class="active">Student Profile</a></li>
+        <li><a href="clubs.html">Clubs</a></li>
+        <li><a href="index.html#events">Events</a></li>
+        <li><a href="index.html#announcements">Announcements</a></li>
+        <li><a href="add-announcement.html">Add Announcement</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-right-controls">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" data-theme-toggle aria-pressed="false" aria-label="Switch to Dark Mode">
+          <span class="theme-toggle-icon">🌙</span>
+          <span class="theme-toggle-label">Dark</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== Sidebar Drawer & Backdrop ===== -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar-drawer" id="sidebarDrawer" aria-label="Student Portal Sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-title">
+        <img src="assets/logo.svg" alt="" width="24" height="24">
+        <span>Student OS</span>
+      </div>
+      <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close sidebar">&times;</button>
+    </div>
+
+    <div class="sidebar-profile-snippet">
+      <div class="snippet-avatar" id="sidebarAvatar">AR</div>
+      <div class="snippet-info">
+        <p class="snippet-name" id="sidebarName">Aditya V. Raman</p>
+        <p class="snippet-reg" id="sidebarReg">Reg: 125003184</p>
+        <span class="snippet-badge" id="sidebarCgpaBadge">CGPA: 8.92</span>
+      </div>
+    </div>
+
+    <ul class="sidebar-menu">
+      <li><a href="index.html#home"><span class="menu-icon">🏠</span> Home</a></li>
+      <li><a href="profile.html" class="active"><span class="menu-icon">👤</span> Student Profile</a></li>
+      <li><a href="profile.html#timetable"><span class="menu-icon">📅</span> Academic Timetable</a></li>
+      <li><a href="profile.html#attendance"><span class="menu-icon">📊</span> Attendance Tracker</a></li>
+      <li><a href="profile.html#fees"><span class="menu-icon">💳</span> Fees &amp; Dues</a></li>
+      <li><a href="clubs.html"><span class="menu-icon">🎭</span> Clubs &amp; Posts</a></li>
+      <li><a href="index.html#events"><span class="menu-icon">🎟️</span> Upcoming Events</a></li>
+      <li><a href="index.html#announcements"><span class="menu-icon">📢</span> Announcements</a></li>
+      <li><a href="add-announcement.html"><span class="menu-icon">➕</span> Add Announcement</a></li>
+      <li><a href="index.html#contact"><span class="menu-icon">📞</span> Contact Helpdesk</a></li>
+    </ul>
+
+    <div class="sidebar-widget">
+      <p class="widget-title">Today's Class Alert</p>
+      <p class="widget-text" id="sidebarClassAlert">Next: CSE312 Computer Networks @ 9:45 AM (Room VL-302)</p>
+      <a href="profile.html#timetable" class="widget-link">View Full Timetable &rarr;</a>
+    </div>
+  </aside>
+
+  <!-- ===== Student Hero Section ===== -->
+  <section class="profile-hero">
+    <div class="container">
+      <div class="profile-card-main">
+        <div class="profile-avatar-large" id="profileAvatarLarge">AR</div>
+        <div class="profile-header-details">
+          <h1>
+            <span id="studentNameDisplay">Aditya V. Raman</span>
+            <span class="verified-badge">Enrolled Student</span>
+          </h1>
+          <div class="profile-meta-grid">
+            <div class="profile-meta-item">
+              <span>Register No:</span> <strong id="studentRegDisplay">125003184</strong>
+            </div>
+            <div class="profile-meta-item">
+              <span>Branch:</span> <strong id="studentBranchDisplay">B.Tech Computer Science &amp; Engg</strong>
+            </div>
+            <div class="profile-meta-item">
+              <span>Year &amp; Sem:</span> <strong id="studentSemDisplay">3rd Year &middot; Semester VI</strong>
+            </div>
+            <div class="profile-meta-item">
+              <span>Section:</span> <strong id="studentSecDisplay">B</strong>
+            </div>
+            <div class="profile-meta-item">
+              <span>Faculty Advisor:</span> <strong id="studentAdvisorDisplay">Dr. K. Swaminathan</strong>
+            </div>
+            <div class="profile-meta-item">
+              <span>Email:</span> <strong id="studentEmailDisplay">aditya.raman@sastra.ac.in</strong>
+            </div>
+          </div>
+        </div>
+        <div class="profile-actions">
+          <button class="btn btn-primary" id="editProfileBtn">✏️ Edit Profile</button>
+          <button class="btn btn-outline" id="switchStudentBtn">🔄 Switch Demo Student</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Main Dashboard ===== -->
+  <main class="container section">
+
+    <!-- Key Metrics Row -->
+    <div class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-label">Cumulative GPA</span>
+          <span class="metric-icon">🎓</span>
+        </div>
+        <div class="metric-value" id="cgpaValue">8.92 <span class="metric-denom">/ 10.0</span></div>
+        <p class="metric-sub">Rank: Top 5% in School of Computing</p>
+        <div class="progress-track">
+          <div class="progress-fill cgpa" id="cgpaProgressBar" style="width: 89.2%;"></div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-label">Overall Attendance</span>
+          <span class="metric-icon">📊</span>
+        </div>
+        <div class="metric-value" id="attendanceValue">88.4%</div>
+        <p class="metric-sub"><span class="status-pill safe" id="attendanceStatusPill">Safe &middot; Eligible for Exams</span></p>
+        <div class="progress-track">
+          <div class="progress-fill attendance" id="attendanceProgressBar" style="width: 88.4%;"></div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-label">Semester Fees Due</span>
+          <span class="metric-icon">💳</span>
+        </div>
+        <div class="metric-value" id="feesPendingValue">₹20,000</div>
+        <p class="metric-sub" id="feeDueSubText">Due Date: 25 Nov 2026</p>
+        <div class="progress-track">
+          <div class="progress-fill fees" id="feesProgressBar" style="width: 82.6%;"></div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-label">Credits &amp; Arrears</span>
+          <span class="metric-icon">📑</span>
+        </div>
+        <div class="metric-value" id="creditsValue">118 <span class="metric-denom">/ 160</span></div>
+        <p class="metric-sub"><span class="status-pill safe">0 Active Arrears (All Cleared)</span></p>
+        <div class="progress-track">
+          <div class="progress-fill credits" style="width: 73.7%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="dashboard-nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="timetableTab" id="tabBtnTimetable" role="tab">📅 Academic Timetable</button>
+      <button class="tab-btn" data-tab="attendanceTab" id="tabBtnAttendance" role="tab">📊 Subject Attendance</button>
+      <button class="tab-btn" data-tab="feesTab" id="tabBtnFees" role="tab">💳 Fees Updates &amp; Receipts</button>
+    </div>
+
+    <!-- Tab 1: Academic Timetable -->
+    <div class="tab-pane active" id="timetableTab" role="tabpanel">
+      <div class="timetable-container" id="timetable">
+        <div class="section-heading-row" style="margin-bottom:14px;">
+          <div>
+            <h2 class="section-title">Weekly Class Timetable</h2>
+            <p class="section-subtitle" style="margin:0;">Semester VI &middot; Academic Year 2025–2026</p>
+          </div>
+          <div class="day-filter-buttons" role="group" aria-label="Filter timetable by day" style="margin-bottom:0;">
+            <button class="day-btn active" data-day="All">All Week</button>
+            <button class="day-btn" data-day="Monday">Monday</button>
+            <button class="day-btn" data-day="Tuesday">Tuesday</button>
+            <button class="day-btn" data-day="Wednesday">Wednesday</button>
+            <button class="day-btn" data-day="Thursday">Thursday</button>
+            <button class="day-btn" data-day="Friday">Friday</button>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="responsive-table" id="timetableTable">
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Time Slot</th>
+                <th>Course</th>
+                <th>Room / Lab</th>
+                <th>Faculty</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="timetableBody">
+              <!-- Rendered via profile.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Attendance Breakdown -->
+    <div class="tab-pane" id="attendanceTab" role="tabpanel">
+      <div class="timetable-container" id="attendance">
+        <h2 class="section-title">Subject-Wise Attendance Breakdown</h2>
+        <p class="section-subtitle">Minimum required attendance is 75% for exam eligibility.</p>
+
+        <div style="overflow-x:auto;">
+          <table class="responsive-table" id="attendanceTable">
+            <thead>
+              <tr>
+                <th>Course Code</th>
+                <th>Subject Name</th>
+                <th>Classes Held</th>
+                <th>Attended</th>
+                <th>Percentage</th>
+                <th>Status</th>
+                <th>Bunk Margin</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceTableBody">
+              <!-- Rendered via profile.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Fees Updates & Receipts -->
+    <div class="tab-pane" id="feesTab" role="tabpanel">
+      <div class="fees-dashboard-grid" id="fees">
+        <!-- Fees Summary Card -->
+        <div class="fees-card">
+          <h2 class="section-title" style="margin-bottom:12px;">Semester VI Fees Summary</h2>
+          <div class="fee-alert-box" id="feeAlertBox">
+            ⚠️ <strong>Pending Payment Reminder:</strong> ₹20,000 is due before 25th November 2026 to avoid late fees.
+          </div>
+
+          <div class="fee-breakdown-list">
+            <div class="fee-row">
+              <span>Tuition Fee (Sem VI)</span>
+              <strong>₹85,000</strong>
+            </div>
+            <div class="fee-row">
+              <span>Campus Amenities &amp; Lab Infrastructure</span>
+              <strong>₹20,000</strong>
+            </div>
+            <div class="fee-row">
+              <span>Digital Library &amp; IEEE Subscriptions</span>
+              <strong>₹5,000</strong>
+            </div>
+            <div class="fee-row">
+              <span>Student Activities &amp; Clubs Support</span>
+              <strong>₹5,000</strong>
+            </div>
+            <div class="fee-row total">
+              <span>Total Semester Fee</span>
+              <span>₹1,15,000</span>
+            </div>
+            <div class="fee-row paid-line">
+              <span>Amount Paid so far</span>
+              <strong id="feePaidAmount">₹95,000</strong>
+            </div>
+            <div class="fee-row balance-line">
+              <span>Balance Pending</span>
+              <span id="feeBalanceAmount">₹20,000</span>
+            </div>
+          </div>
+
+          <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="payFeesBtn">
+              💳 Pay Pending Fees (Simulate)
+            </button>
+            <button class="btn btn-secondary" id="downloadReceiptBtn">
+              📥 Download Latest Receipt
+            </button>
+          </div>
+        </div>
+
+        <!-- Payment History Card -->
+        <div class="fees-card">
+          <h2 class="section-title">Past Semester Payment History</h2>
+          <p class="section-subtitle">Verified payment records &amp; university receipts.</p>
+
+          <div style="overflow-x:auto;">
+            <table class="responsive-table">
+              <thead>
+                <tr>
+                  <th>Semester</th>
+                  <th>Amount</th>
+                  <th>Paid Date</th>
+                  <th>Txn ID</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="pastPaymentsBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== Edit Profile Modal ===== -->
+  <div class="modal-overlay" id="editProfileModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Edit Student Profile Details</h3>
+        <button class="modal-close-btn" id="closeEditProfileBtn">&times;</button>
+      </div>
+      <form id="editProfileForm" class="basic-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="editNameInput">Full Name</label>
+            <input type="text" id="editNameInput" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="editRegInput">Register Number</label>
+            <input type="text" id="editRegInput" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="editBranchInput">Department / Program</label>
+            <input type="text" id="editBranchInput" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="editCgpaInput">Current CGPA (out of 10.0)</label>
+            <input type="number" step="0.01" min="0" max="10" id="editCgpaInput" class="form-control" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="editPendingFeeInput">Pending Fee Amount (₹)</label>
+            <input type="number" min="0" id="editPendingFeeInput" class="form-control" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelEditProfileBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="profileToast">
+    <span id="toastIcon">ℹ️</span>
+    <span id="toastMessage">Action completed successfully.</span>
+  </div>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand brand-footer">
+          <img src="assets/logo.svg" alt="" width="28" height="28">
+          <span>SASTRANET</span>
+        </a>
+        <p class="footer-text">A student-run tech community &amp; academic portal. Learn, build and share together.</p>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="profile.html">Student Profile</a></li>
+          <li><a href="clubs.html">Clubs</a></li>
+          <li><a href="index.html#events">Events</a></li>
+          <li><a href="index.html#announcements">Announcements</a></li>
+          <li><a href="add-announcement.html">Add Announcement</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Contact</h3>
+        <ul class="footer-links">
+          <li><a href="mailto:hello@sastranet.example">hello@sastranet.example</a></li>
+          <li>Club desk, Student Activity Centre</li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">&copy; <span id="currentYear">2026</span> SASTRANET Dev Team. Made by students.</p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

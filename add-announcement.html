@@ -6,6 +6,9 @@
   <meta name="description" content="Add a new announcement to the SASTRANET community board.">
   <title>Add Announcement | SASTRANET</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <script>
+    (function(){try{var t=localStorage.getItem("sastranet_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}else{document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();
+  </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -13,38 +16,93 @@
   <!-- ===== Navigation bar ===== -->
   <header class="site-header">
     <nav class="navbar container" aria-label="Main navigation">
-      <a href="index.html" class="brand">
-        <img src="assets/logo.svg" alt="" width="32" height="32">
-        <span>SASTRANET</span>
-      </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-actions">
+        <button class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Open portal sidebar">
+          <span>☰</span>
+          <span class="sidebar-label-text">Portal Menu</span>
+        </button>
+        <a href="index.html" class="brand">
+          <img src="assets/logo.svg" alt="" width="32" height="32">
+          <span>SASTRANET</span>
+        </a>
+      </div>
 
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html#home">Home</a></li>
-        <li><a href="index.html#abt">About</a></li>
-        <li><a href="index.html#event">Events</a></li>
+        <li><a href="profile.html">Student Profile</a></li>
+        <li><a href="clubs.html">Clubs</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#events">Events</a></li>
         <li><a href="index.html#announcements">Announcements</a></li>
         <li><a href="add-announcement.html" class="active">Add Announcement</a></li>
         <li><a href="index.html#contact">Contact</a></li>
       </ul>
+
+      <div class="nav-right-controls">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" data-theme-toggle aria-pressed="false" aria-label="Switch to Dark Mode">
+          <span class="theme-toggle-icon">🌙</span>
+          <span class="theme-toggle-label">Dark</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </nav>
   </header>
 
+  <!-- ===== Sidebar Drawer & Backdrop ===== -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar-drawer" id="sidebarDrawer" aria-label="Student Portal Sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-title">
+        <img src="assets/logo.svg" alt="" width="24" height="24">
+        <span>Student OS</span>
+      </div>
+      <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close sidebar">&times;</button>
+    </div>
+
+    <div class="sidebar-profile-snippet">
+      <div class="snippet-avatar" id="sidebarAvatar">AR</div>
+      <div class="snippet-info">
+        <p class="snippet-name" id="sidebarName">Aditya V. Raman</p>
+        <p class="snippet-reg" id="sidebarReg">Reg: 125003184</p>
+        <span class="snippet-badge">CGPA: 8.92</span>
+      </div>
+    </div>
+
+    <ul class="sidebar-menu">
+      <li><a href="index.html#home"><span class="menu-icon">🏠</span> Home</a></li>
+      <li><a href="profile.html"><span class="menu-icon">👤</span> Student Profile</a></li>
+      <li><a href="profile.html#timetable"><span class="menu-icon">📅</span> Academic Timetable</a></li>
+      <li><a href="profile.html#attendance"><span class="menu-icon">📊</span> Attendance Tracker</a></li>
+      <li><a href="profile.html#fees"><span class="menu-icon">💳</span> Fees &amp; Dues</a></li>
+      <li><a href="clubs.html"><span class="menu-icon">🎭</span> Clubs &amp; Posts</a></li>
+      <li><a href="index.html#events"><span class="menu-icon">🎟️</span> Upcoming Events</a></li>
+      <li><a href="index.html#announcements"><span class="menu-icon">📢</span> Announcements</a></li>
+      <li><a href="add-announcement.html" class="active"><span class="menu-icon">➕</span> Add Announcement</a></li>
+      <li><a href="index.html#contact"><span class="menu-icon">📞</span> Contact Helpdesk</a></li>
+    </ul>
+
+    <div class="sidebar-widget">
+      <p class="widget-title">Portal Quick Link</p>
+      <p class="widget-text">View your academic timetable, attendance %, and semester fee updates.</p>
+      <a href="profile.html" class="widget-link">Go to Student Profile &rarr;</a>
+    </div>
+  </aside>
+
   <main class="container section">
     <div class="page-header">
+      <span class="section-kicker">Notice Composer</span>
       <h1 class="page-title">Add New Announcement</h1>
-      <p class="section-subtitle">Post a new update or notice for club members.</p>
-      <a href="index.htm" class="back-link">&larr; Back to Home</a>
+      <p class="section-subtitle" style="margin-bottom:10px;">Post a new update or notice for club members and campus peers.</p>
+      <a href="index.html" class="back-link">&larr; Back to Home</a>
     </div>
 
     <div class="announcement-form-container">
       <form id="announcementForm" class="basic-form">
         <div class="form-group">
-          <label for="announcement-title">Announcement Title *</label>
-          <input type="text" id="announcement-title" name="title" placeholder="e.g. Next General Meeting" required>
+          <label for="announcementTitle">Announcement Title *</label>
+          <input type="text" id="announcementTitle" name="title" placeholder="e.g. Next General Meeting" required>
         </div>
 
         <div class="form-group">
@@ -68,8 +126,8 @@
         </div>
 
         <div class="form-actions">
-          <button type="submit" id="submitAnnouncement" class="btn btn-primary">Publish Announcement</button>
-          <button type="button" class="btn btn-secondary">Reset</button>
+          <button type="submit" id="submitAnnouncement" class="btn btn-primary">🚀 Publish Announcement</button>
+          <button type="reset" id="resetAnnouncement" class="btn btn-secondary">Reset</button>
         </div>
 
         <p id="formStatus" class="status-msg" aria-live="polite"></p>
@@ -77,13 +135,14 @@
     </div>
 
     <section class="recent-announcements-section">
-      <h2 class="section-title">Current Announcements</h2>
+      <span class="section-kicker">Live Board</span>
+      <h2 class="section-title" style="margin-bottom:16px;">Current Announcements</h2>
       <div id="announcementDisplayList" class="announcement-list"></div>
     </section>
   </main>
 
   <!-- ===== Footer ===== -->
-  <footer class="site-footer">
+  <footer class="site-footer" id="contact">
     <div class="container footer-grid">
       <div>
         <a href="index.html" class="brand brand-footer">
@@ -96,9 +155,13 @@
       <div>
         <h3>Quick Links</h3>
         <ul class="footer-links">
-          <li><a href="#">Home</a></li>
-          <li><a href="#events-section">Events</a></li>
-          <li><a href="#add">Add Announcement</a></li>
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="profile.html">Student Profile</a></li>
+          <li><a href="clubs.html">Clubs</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#events">Events</a></li>
+          <li><a href="index.html#announcements">Announcements</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
         </ul>
       </div>
 
@@ -110,9 +173,10 @@
         </ul>
       </div>
     </div>
-    <p class="copyright">&copy; 2026 SASTRANET Dev Team. Made by students.</p>
+    <p class="copyright">&copy; <span id="currentYear">2026</span> SASTRANET Dev Team. Made by students.</p>
   </footer>
 
+  <script src="js/theme.js"></script>
   <script src="js/announcements.js"></script>
 </body>
 </html>
